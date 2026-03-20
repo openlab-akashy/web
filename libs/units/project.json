@@ -1,0 +1,33 @@
+{
+  "name": "units",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/units/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/rollup:rollup",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "useLegacyTypescriptPlugin": true,
+        "outputPath": "dist/libs/units",
+        "tsConfig": "libs/units/tsconfig.lib.json",
+        "project": "libs/units/package.json",
+        "entryFile": "libs/units/src/index.ts",
+        "external": ["react/jsx-runtime"],
+        "compiler": "tsc",
+        "outputFileName": "index.js",
+        "rollupConfig": "libs/units/rollup.config.js",
+        "format": ["esm", "cjs"],
+        "assets": [
+          {
+            "glob": "libs/units/*.md",
+            "input": ".",
+            "output": "."
+          }
+        ]
+      },
+      "configurations": {}
+    }
+  }
+}

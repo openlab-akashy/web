@@ -1,0 +1,112 @@
+# /etc/hosts
+# 127.0.0.1 site.local
+# 127.0.0.1 api.local
+# 127.0.0.1 explore.local
+# 127.0.0.1 zen.local
+# 127.0.0.1 host.local
+# 127.0.0.1 hostd.local
+# 127.0.0.1 hostd.zen.local
+# 127.0.0.1 renter.local
+# 127.0.0.1 renterd.local
+# 127.0.0.1 renterd.zen.local
+# 127.0.0.1 wallet.local
+# 127.0.0.1 walletd.local
+# 127.0.0.1 walletd.zen.local
+# 127.0.0.1 index.local
+# 127.0.0.1 indexd.local
+
+(cors) {
+  @cors_preflight method OPTIONS
+  @cors header Origin *
+
+  handle @cors_preflight {
+    header Access-Control-Allow-Origin *
+    header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE"
+    header Access-Control-Allow-Headers "Content-Type, Authorization"
+    header Access-Control-Max-Age "3600"
+    respond "" 204
+  }
+
+  handle @cors {
+    header Access-Control-Allow-Origin *
+    header Access-Control-Expose-Headers "Link, ETag"
+  }
+}
+
+site.local {
+  handle /releases* {
+    reverse_proxy localhost:3002
+  }
+
+  handle /transparency* {
+    reverse_proxy localhost:3002
+  }
+
+  handle /rss* {
+    reverse_proxy localhost:3002
+  }
+
+  handle /assets* {
+    reverse_proxy localhost:3002
+  }
+
+  reverse_proxy localhost:3001
+}
+
+api.local {
+  reverse_proxy localhost:3002
+}
+
+explore.local {
+  reverse_proxy localhost:3003
+}
+
+zen.local {
+  reverse_proxy localhost:3005
+}
+
+host.local {
+  reverse_proxy localhost:3006
+}
+
+renter.local {
+  reverse_proxy localhost:3007
+}
+
+wallet.local {
+  reverse_proxy localhost:3008
+}
+
+index.local {
+  reverse_proxy localhost:3009
+}
+
+renterd.local {
+  import cors
+  reverse_proxy localhost:9980
+}
+
+hostd.local {
+  import cors
+  reverse_proxy localhost:9980
+}
+
+walletd.local {
+  import cors
+  reverse_proxy localhost:9980
+}
+
+renterd.zen.local {
+  import cors
+  reverse_proxy localhost:9880
+}
+
+hostd.zen.local {
+  import cors
+  reverse_proxy localhost:9880
+}
+
+indexd.local {
+  import cors
+  reverse_proxy localhost:9980
+}

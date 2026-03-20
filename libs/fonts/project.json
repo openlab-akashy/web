@@ -1,0 +1,43 @@
+{
+  "name": "fonts",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/fonts/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/rollup:rollup",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "useLegacyTypescriptPlugin": true,
+        "outputPath": "dist/libs/fonts",
+        "tsConfig": "libs/fonts/tsconfig.lib.json",
+        "project": "libs/fonts/package.json",
+        "entryFile": "libs/fonts/src/index.ts",
+        "external": ["react/jsx-runtime"],
+        "compiler": "tsc",
+        "outputFileName": "index.js",
+        "rollupConfig": "libs/fonts/rollup.config.js",
+        "format": ["esm", "cjs"],
+        "assets": [
+          {
+            "glob": "libs/fonts/*.md",
+            "input": ".",
+            "output": "."
+          },
+          {
+            "glob": "libs/fonts/src/fonts/IBM_Plex_Sans/*",
+            "input": ".",
+            "output": "fonts/IBM_Plex_Sans"
+          },
+          {
+            "glob": "libs/fonts/src/fonts/IBM_Plex_Mono/*",
+            "input": ".",
+            "output": "fonts/IBM_Plex_Mono"
+          }
+        ]
+      },
+      "configurations": {}
+    }
+  }
+}

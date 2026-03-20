@@ -1,0 +1,48 @@
+{
+  "name": "design-system",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/rollup:rollup",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "useLegacyTypescriptPlugin": true,
+        "outputPath": "dist/libs/design-system",
+        "tsConfig": "libs/design-system/tsconfig.lib.json",
+        "project": "libs/design-system/package.json",
+        "entryFile": "libs/design-system/src/index.ts",
+        "external": ["react/jsx-runtime"],
+        "compiler": "tsc",
+        "outputFileName": "index.js",
+        "rollupConfig": "libs/design-system/rollup.config.js",
+        "format": ["esm", "cjs"],
+        "assets": [
+          {
+            "glob": "libs/design-system/*.md",
+            "input": ".",
+            "output": "."
+          },
+          {
+            "glob": "libs/design-system/src/public",
+            "input": ".",
+            "output": "."
+          },
+          {
+            "glob": "libs/design-system/src/style/*",
+            "input": ".",
+            "output": "."
+          },
+          {
+            "glob": "libs/design-system/src/style/plugins/*",
+            "input": ".",
+            "output": "plugins"
+          }
+        ]
+      },
+      "configurations": {}
+    }
+  }
+}

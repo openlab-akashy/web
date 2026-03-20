@@ -1,0 +1,44 @@
+name: Release Go modules
+
+permissions:
+  contents: read # Read is sufficient because pushes use PAT, not GITHUB_TOKEN perms.
+
+concurrency: commits-to-main
+
+on:
+  repository_dispatch:
+    types: [release-go]
+  workflow_dispatch:
+
+jobs:
+  release-go:
+    runs-on: tenki-standard-autoscale
+    steps:
+      - name: Checkout all commits
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.PAT_REPOSITORY_DISPATCH }}
+      - name: Setup
+        uses: ./.github/actions/setup-all
+        with:
+          bun_version: 1.2.18
+          go_version: 1.24.3
+      - name: Release
+        run: ./scripts/release-go.sh
+      - name: Commit
+        shell: bash
+        run: |
+          # check out the commit as a new branch
+          git checkout -b release
+          # sync up the main branch in case something has been merged
+          # since the action started
+          git fetch origin main
+          # checkout the main branch and merge in the release branch
+          # this will be a fast forward merge unless something went wrong
+          git checkout main
+          git merge release
+          # push the main branch
+          git push origin main --tags
+          # cleanup
+          git branch -D release

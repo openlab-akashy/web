@@ -1,0 +1,82 @@
+name: e2e
+
+permissions:
+  contents: read
+  actions: write # Needed because this workflow calls reusable e2e workflows that use actions/upload-artifact and actions/download-artifact.
+
+on:
+  workflow_call:
+
+jobs:
+  renterd-e2e-shard-tests:
+    if: ${{ (github.event_name == 'pull_request' && github.event.action != 'closed') || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4, 5, 6]
+        shardTotal: [6]
+    uses: ./.github/workflows/e2e-shard-tests.yml
+    with:
+      project: renterd-e2e
+      shardIndex: ${{ matrix.shardIndex }}
+      shardTotal: ${{ matrix.shardTotal }}
+  renterd-e2e-merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [renterd-e2e-shard-tests]
+    uses: ./.github/workflows/e2e-merge-reports.yml
+    with:
+      project: renterd-e2e
+  hostd-e2e-shard-tests:
+    if: ${{ (github.event_name == 'pull_request' && github.event.action != 'closed') || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4, 5, 6]
+        shardTotal: [6]
+    uses: ./.github/workflows/e2e-shard-tests.yml
+    with:
+      project: hostd-e2e
+      shardIndex: ${{ matrix.shardIndex }}
+      shardTotal: ${{ matrix.shardTotal }}
+  hostd-e2e-merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [hostd-e2e-shard-tests]
+    uses: ./.github/workflows/e2e-merge-reports.yml
+    with:
+      project: hostd-e2e
+  walletd-e2e-shard-tests:
+    if: ${{ (github.event_name == 'pull_request' && github.event.action != 'closed') || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4, 5, 6]
+        shardTotal: [6]
+    uses: ./.github/workflows/e2e-shard-tests.yml
+    with:
+      project: walletd-e2e
+      shardIndex: ${{ matrix.shardIndex }}
+      shardTotal: ${{ matrix.shardTotal }}
+  walletd-e2e-merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [walletd-e2e-shard-tests]
+    uses: ./.github/workflows/e2e-merge-reports.yml
+    with:
+      project: walletd-e2e
+  explorer-e2e-shard-tests:
+    if: ${{ (github.event_name == 'pull_request' && github.event.action != 'closed') || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4, 5, 6]
+        shardTotal: [6]
+    uses: ./.github/workflows/e2e-shard-tests.yml
+    with:
+      project: explorer-e2e
+      shardIndex: ${{ matrix.shardIndex }}
+      shardTotal: ${{ matrix.shardTotal }}
+  explorer-e2e-merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [explorer-e2e-shard-tests]
+    uses: ./.github/workflows/e2e-merge-reports.yml
+    with:
+      project: explorer-e2e
